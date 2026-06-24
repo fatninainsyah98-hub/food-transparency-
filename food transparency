@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Transparency System</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
+            --success: #22c55e;
+            --success-bg: #dcfce7;
+            --warning: #f59e0b;
+            --border-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 412px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Header / Selector styling */
+        .app-header {
+            background: #0f172a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-selector {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #1e293b;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 20px;
+        }
+
+        /* Hype / Warning Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .badge-danger { background: var(--danger-bg); color: var(--danger); }
+        .badge-success { background: var(--success-bg); color: var(--success); }
+
+        /* Product Identity */
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .product-brand {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        /* Grid Layout for Score Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .metric-card {
+            background: #f8fafc;
+            border: 1px solid #edf2f7;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .grade-f { color: var(--danger); }
+        .grade-a { color: var(--success); }
+
+        /* Section Headings */
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-block {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid #cbd5e1;
+        }
+        
+        .info-block.danger-left { border-left-color: var(--danger); }
+        .info-block.success-left { border-left-color: var(--success); }
+
+        .info-block p {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        /* Price Comparison Table */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 5px;
+        }
+
+        .price-table th, .price-table td {
+            text-align: left;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .price-table th {
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .price-table tr:not(:last-child) td {
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .highlight-row {
+            font-weight: 700;
+            color: var(--danger);
+            background: #fff5f5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="app-header">
+        <h1>🔍 Food Transparency System</h1>
+        <select id="productSelect" class="product-selector" onchange="updateProduct()">
+            <option value="dessert">Viral Rainbow Cloud Tub (TikTok Trend)</option>
+            <option value="oats">Traditional Rolled Oats (Standard Grocery)</option>
+        </select>
+    </div>
+
+    <div class="content">
+        <div id="badge" class="badge"></div>
+        
+        <h2 id="productName" class="product-title"></h2>
+        <p id="productBrand" class="product-brand"></p>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <p class="metric-label">Nutritional Grade</p>
+                <p id="nutriGrade" class="metric-value"></p>
+            </div>
+            <div class="metric-card">
+                <p class="metric-label">Sugar Content</p>
+                <p id="sugarValue" class="metric-value" style="font-size: 1.4rem; padding-top: 6px;"></p>
+            </div>
+        </div>
+
+        <h3 class="section-title">🥣 Actual Main Ingredients</h3>
+        <div id="ingredientsBlock" class="info-block"></div>
+
+        <h3 class="section-title">💸 Price vs. Market Alternatives</h3>
+        <div class="info-block" style="padding: 5px; border-left: none;">
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody id="priceTableBody">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Mock Database Layout representing scanned QR codes
+    const database = {
+        dessert: {
+            name: "Viral Rainbow Cloud Tub",
+            brand: "Hyped Desserts Inc. (Trending Online)",
+            badgeText: "⚠️ Overpriced / Low Nutritional Value",
+            badgeClass: "badge-danger",
+            grade: "F",
+            gradeClass: "grade-f",
+            sugar: "48g (High)",
+            ingredients: "High fructose corn syrup, hydrogenated palm oil, artificial food colorings (Red 40, Blue 1), synthetic flavorings. Contains less than 1% real dairy.",
+            ingredientsClass: "danger-left",
+            prices: [
+                { name: "This Product (TikTok Trend)", price: "$14.50", current: true },
+                { name: "Supermarket Premium Ice Cream", price: "$5.50", current: false },
+                { name: "Standard Store Brand Alternative", price: "$3.20", current: false }
+            ]
+        },
+        oats: {
+            name: "Traditional Rolled Oats",
+            brand: "Honest Grains Co.",
+            badgeText: "✅ Fair Value / Clean Ingredients",
+            badgeClass: "badge-success",
+            grade: "A",
+            gradeClass: "grade-a",
+            sugar: "1g (Natural)",
+            ingredients: "100% Whole Grain Rolled Oats. No added preservatives, artificial sweeteners, or synthetic flavors.",
+            ingredientsClass: "success-left",
+            prices: [
+                { name: "This Product", price: "$2.80", current: false },
+                { name: "Average Brand Name Oats", price: "$3.10", current: false }
+            ]
+        }
+    };
+
+    // Controller logic to swap out DOM data natively
+    function updateProduct() {
+        const selector = document.getElementById('productSelect');
+        const item = database[selector.value];
+
+        // UI Updates
+        const badge = document.getElementById('badge');
+        badge.innerText = item.badgeText;
+        badge.className = `badge ${item.badgeClass}`;
+
+        document.getElementById('productName').innerText = item.name;
+        document.getElementById('productBrand').innerText = item.brand;
+        
+        const gradeEl = document.getElementById('nutriGrade');
+        gradeEl.innerText = item.grade;
+        gradeEl.className = `metric-value ${item.gradeClass}`;
+        
+        document.getElementById('sugarValue').innerText = item.sugar;
+        
+        const ingBlock = document.getElementById('ingredientsBlock');
+        ingBlock.innerText = item.ingredients;
+        ingBlock.className = `info-block ${item.ingredientsClass}`;
+
+        // Build out dynamic pricing markup table row by row
+        let priceHTML = "";
+        item.prices.forEach(p => {
+            priceHTML += `<tr class="${p.current ? 'highlight-row' : ''}">
+                <td>${p.name}</td>
+                <td>${p.price}</td>
+            </tr>`;
+        });
+        document.getElementById('priceTableBody').innerHTML = priceHTML;
+    }
+
+    // Initialize page with the default product selection data
+    updateProduct();
+</script>
+
+</body>
+</html>
